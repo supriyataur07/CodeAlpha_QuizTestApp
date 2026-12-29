@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quiz Test App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0ff;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quiz-box {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #4b59c9;
+        }
+
+        .option {
+            display: block;
+            background: #eeeeff;
+            padding: 12px;
+            margin: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        button {
+            background: #5364d8;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-box">
+
+        <h1>Quiz Test App</h1>
+
+        <h3 id="question"></h3>
+
+        <div id="options"></div>
+
+        <button onclick="submitAnswer()">Submit Answer</button>
+
+        <button onclick="nextQuestion()">Next</button>
+
+        <h3 id="feedback"></h3>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+    <script>
+
+        const quiz = [
+
+            {
+                question: "What is HTML?",
+                options: [
+                    "HyperText Markup Language",
+                    "HighText Machine Language",
+                    "Hyper Tool Language",
+                    "Home Text Language"
+                ],
+                answer: 0
+            },
+
+            {
+                question: "What is CSS?",
+                options: [
+                    "Computer Style Sheets",
+                    "Cascading Style Sheets",
+                    "Creative Style System",
+                    "Colorful Style Sheets"
+                ],
+                answer: 1
+            },
+
+            {
+                question: "What is JavaScript used for?",
+                options: [
+                    "Creating databases",
+                    "Making websites interactive",
+                    "Creating hardware",
+                    "Writing documents"
+                ],
+                answer: 1
+            },
+
+            {
+                question: "What is the full form of CPU?",
+                options: [
+                    "Central Processing Unit",
+                    "Computer Personal Unit",
+                    "Central Program Unit",
+                    "Control Processing Unit"
+                ],
+                answer: 0
+            },
+
+            {
+                question: "What is the full form of RAM?",
+                options: [
+                    "Read Access Memory",
+                    "Random Access Memory",
+                    "Run Access Memory",
+                    "Read Active Memory"
+                ],
+                answer: 1
+            },
+
+            {
+                question: "Which symbol is used for comments in Python?",
+                options: [
+                    "//",
+                    "#",
+                    "/* */",
+                    "--"
+                ],
+                answer: 1
+            }
+
+        ];
+
+        let current = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+
+            answered = false;
+
+            document.getElementById("feedback").innerHTML = "";
+            document.getElementById("question").innerHTML =
+                "Q" + (current + 1) + ". " + quiz[current].question;
+
+            let output = "";
+
+            quiz[current].options.forEach((option, index) => {
+                output += `
+        <label class="option">
+            <input type="radio" name="answer" value="${index}">
+            ${option}
+        </label>`;
+            });
+
+            document.getElementById("options").innerHTML = output;
+        }
+
+        function submitAnswer() {
+
+            if (answered) return;
+
+            let selected = document.querySelector(
+                'input[name="answer"]:checked'
+            );
+
+            if (!selected) {
+                document.getElementById("feedback").innerHTML =
+                    "Please select an answer!";
+                return;
+            }
+
+            answered = true;
+
+            if (Number(selected.value) === quiz[current].answer) {
+                score++;
+                document.getElementById("feedback").innerHTML =
+                    "Correct Answer!";
+            } else {
+                document.getElementById("feedback").innerHTML =
+                    "Wrong Answer!";
+            }
+        }
+
+        function nextQuestion() {
+
+            if (!answered) {
+                document.getElementById("feedback").innerHTML =
+                    "Please submit your answer first!";
+                return;
+            }
+
+            current++;
+
+            if (current < quiz.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+
+            document.getElementById("question").innerHTML =
+                "Quiz Completed!";
+
+            document.getElementById("options").innerHTML = "";
+
+            document.getElementById("feedback").innerHTML = "";
+
+            document.getElementById("result").innerHTML =
+                "Your Score: " + score + " / " + quiz.length;
+
+            document.querySelectorAll("button").forEach(btn => {
+                btn.style.display = "none";
+            });
+        }
+
+        loadQuestion();
+
+    </script>
+
+</body>
+
+</html>
